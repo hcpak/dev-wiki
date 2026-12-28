@@ -131,6 +131,10 @@
 | [next-hop IP 는 패킷에 실리지 않는다 — ARP 로 바꾼 MAC 이 Ethernet 목적지에만 들어간다](notes/networking/next-hop-is-written-only-into-the-ethernet-destination.md) | IP 목적지는 끝까지 최종 목적지다. next-hop 이 값으로 실리는 것은 BGP UPDATE 의 NEXT_HOP 처럼 페이로드 데이터일 때다. `tcpdump -e` 와 `ping -t 1` 로 확인한다 |
 | [iBGP 는 AS_PATH 에 자기 AS 를 붙이지 않는다 — 그래서 iBGP 로 받은 경로를 다른 iBGP 상대에게 다시 광고하지 않는다](notes/networking/ibgp-does-not-prepend-its-own-as-so-it-does-not-readvertise-ibgp-routes.md) | AS_PATH 로 루프를 못 잡아 재광고를 금지한다. `export all` 이어도 한 상대에게 받은 best 경로가 다른 상대로 나가지 않는다. 푸는 수단은 route reflector 와 confederation |
 | [anycast 는 패킷을 복제하지 않는다 — 목적지를 라우터가 고를 뿐이다](notes/networking/anycast-selects-a-destination-it-does-not-replicate.md) | 같은 IP 를 여러 지점에서 BGP 로 광고하면 라우터가 가장 가까운 한 곳을 고른다. 복제되는 것은 broadcast·multicast 이고, "IP 그룹" 은 표준 용어가 아니라 세 가지 다른 것의 별칭이다 |
+| [수신 tcpdump 는 XDP 뒤, iptables 앞이다 — 찍힌 패킷도 INPUT 에서 버려질 수 있다](notes/networking/rx-capture-sits-after-xdp-and-before-iptables.md) | 캡처에 보인다고 방화벽이 무죄는 아니다. 찍혔다면 RX ring 부족은 빠지고, 송신은 거꾸로 OUTPUT 에서 버린 패킷이 아예 안 찍힌다 |
+| [VXLAN 패킷은 커널 수신 경로를 두 번 올라간다 — 바깥 패킷은 호스트의 INPUT 을 지난다](notes/networking/vxlan-packet-climbs-the-receive-path-twice.md) | 바깥은 UDP 소켓까지, 안쪽은 VXLAN 장치부터 다시. 물리 NIC 에만 보이면 가상 스위치 플로우가 아니라 호스트 INPUT 을 본다 |
+| [OVS 포트로 들어온 패킷은 호스트 iptables 를 지나지 않는다 — rx_handler 가 IP 스택보다 앞이다](notes/networking/virtual-switch-port-skips-host-iptables.md) | 장치 하나를 지나는 순간에만 갈린다. internal 포트로 나온 패킷은 다시 IP 스택과 iptables 를 지난다 |
+| [TCP 소켓은 포트나 클라이언트 IP 가 아니라 연결마다 하나씩 생긴다 — listen 소켓은 따로 남는다](notes/networking/one-socket-per-connection-not-per-port-or-client-ip.md) | 1,000 연결이면 1,001 개. 같은 NAT IP 여도 출발지 포트로 갈린다. `accept()` 는 만드는 것이 아니라 꺼내는 것이다 |
 
 ### api
 
