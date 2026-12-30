@@ -135,6 +135,11 @@
 | [VXLAN 패킷은 커널 수신 경로를 두 번 올라간다 — 바깥 패킷은 호스트의 INPUT 을 지난다](notes/networking/vxlan-packet-climbs-the-receive-path-twice.md) | 바깥은 UDP 소켓까지, 안쪽은 VXLAN 장치부터 다시. 물리 NIC 에만 보이면 가상 스위치 플로우가 아니라 호스트 INPUT 을 본다 |
 | [OVS 포트로 들어온 패킷은 호스트 iptables 를 지나지 않는다 — rx_handler 가 IP 스택보다 앞이다](notes/networking/virtual-switch-port-skips-host-iptables.md) | 장치 하나를 지나는 순간에만 갈린다. internal 포트로 나온 패킷은 다시 IP 스택과 iptables 를 지난다 |
 | [TCP 소켓은 포트나 클라이언트 IP 가 아니라 연결마다 하나씩 생긴다 — listen 소켓은 따로 남는다](notes/networking/one-socket-per-connection-not-per-port-or-client-ip.md) | 1,000 연결이면 1,001 개. 같은 NAT IP 여도 출발지 포트로 갈린다. `accept()` 는 만드는 것이 아니라 꺼내는 것이다 |
+| [`ip rule` 순서가 최장 접두사보다 먼저다 — 최장 접두사는 이미 고른 테이블 안에서만 이긴다](notes/networking/rule-order-picks-the-table-before-longest-prefix.md) | 앞선 rule 의 테이블에 default 만 있어도 main 의 /24 를 이긴다. 비어 있을 때만 다음 rule 로 간다. `ip route` 는 main 만 보여준다 |
+| [자기 IP 로 보낸 패킷은 그 IP 가 붙은 NIC 가 아니라 `lo` 로 돈다 — 서버 안의 curl 성공은 앱 응답만 증명한다](notes/networking/packets-to-own-ip-loop-through-lo.md) | local 테이블을 가장 먼저 보기 때문이다. 밖에서 막힌 서버에서도 안의 curl 은 성공한다. NIC, rp_filter, 방화벽은 밖에서 확인한다 |
+| [NIC 가 두 개인 서버에서 rp_filter 1 은 응답이 아니라 요청을 버린다 — 캡처에 SYN 은 찍히는데 SYN-ACK 이 없다](notes/networking/strict-rp-filter-drops-the-request-not-the-reply.md) | `all` 과 인터페이스 값 중 큰 쪽이 적용된다. INPUT 카운터 대신 `TcpExtIPReversePathFilter` 가 는다. `from <그 IP>` rule 을 넣으면 1 이어도 통과한다 |
+| [`from` rule 은 bind 하지 않은 TCP 연결에도 걸린다 — `connect()` 는 출발지를 고른 뒤 경로를 한 번 더 찾는다](notes/networking/tcp-connect-looks-up-the-route-again-with-the-chosen-source.md) | 출발지 없는 `ip route get` 은 첫 결과만 보여준다. 같은 목적지인데 TCP 와 UDP `sendto()` 의 게이트웨이가 갈린다. `from <src>` 를 넣어 다시 묻는다 |
+| [`No route to host` 는 경로가 있어도 나온다 — 약 3초 뒤에 나오면 next hop 이 ARP 에 답하지 않은 것이다](notes/networking/no-route-to-host-can-mean-arp-failure.md) | 바로 나오면 거절이다. `Network is unreachable` 도 중간 라우터의 ICMP 로 나올 수 있다. 문구가 아니라 나온 시각과 `ip neigh` 로 가른다 |
 
 ### api
 
