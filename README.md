@@ -139,7 +139,7 @@
 | [자기 IP 로 보낸 패킷은 그 IP 가 붙은 NIC 가 아니라 `lo` 로 돈다 — 서버 안의 curl 성공은 앱 응답만 증명한다](notes/networking/packets-to-own-ip-loop-through-lo.md) | local 테이블을 가장 먼저 보기 때문이다. 밖에서 막힌 서버에서도 안의 curl 은 성공한다. NIC, rp_filter, 방화벽은 밖에서 확인한다 |
 | [NIC 가 두 개인 서버에서 rp_filter 1 은 응답이 아니라 요청을 버린다 — 캡처에 SYN 은 찍히는데 SYN-ACK 이 없다](notes/networking/strict-rp-filter-drops-the-request-not-the-reply.md) | `all` 과 인터페이스 값 중 큰 쪽이 적용된다. INPUT 카운터 대신 `TcpExtIPReversePathFilter` 가 는다. `from <그 IP>` rule 을 넣으면 1 이어도 통과한다 |
 | [`from` rule 은 bind 하지 않은 TCP 연결에도 걸린다 — `connect()` 는 출발지를 고른 뒤 경로를 한 번 더 찾는다](notes/networking/tcp-connect-looks-up-the-route-again-with-the-chosen-source.md) | 출발지 없는 `ip route get` 은 첫 결과만 보여준다. 같은 목적지인데 TCP 와 UDP `sendto()` 의 게이트웨이가 갈린다. `from <src>` 를 넣어 다시 묻는다 |
-| [`No route to host` 는 경로가 있어도 나온다 — 약 3초 뒤에 나오면 next hop 이 ARP 에 답하지 않은 것이다](notes/networking/no-route-to-host-can-mean-arp-failure.md) | 바로 나오면 거절이다. `Network is unreachable` 도 중간 라우터의 ICMP 로 나올 수 있다. 문구가 아니라 나온 시각과 `ip neigh` 로 가른다 |
+| [`No route to host` 는 경로가 있어도 나온다 — 약 3초 뒤에 나오면 길 어딘가에서 ARP 답을 못 받은 것이다](notes/networking/no-route-to-host-can-mean-arp-failure.md) | 바로 나오면 거절이다. `Network is unreachable` 도 중간 라우터의 ICMP 로 나올 수 있다. 문구가 아니라 나온 시각과 `ip neigh` 로 가른다 |
 
 ### api
 
